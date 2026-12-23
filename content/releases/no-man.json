@@ -1,0 +1,15 @@
+{
+  "slug": "no-man",
+  "title": "No Man",
+  "type": "Single",
+  "date": null,
+  "description": [],
+  "artwork": null,
+  "editorialImage": {
+    "file": "no-man-still.jpg",
+    "alt": "An illustrated figure walks along a cracked desert road past a mailbox and a signpost.",
+    "caption": "Still from the No Man project"
+  },
+  "tracks": [{ "title": "No Man" }],
+  "links": []
+}
