@@ -3,13 +3,18 @@
   "title": "No Man",
   "type": "Single",
   "date": null,
-  "description": [],
-  "artwork": null,
-  "editorialImage": {
-    "file": "no-man-still.jpg",
-    "alt": "An illustrated figure walks along a cracked desert road past a mailbox and a signpost.",
-    "caption": "Still from the No Man project"
+  "description": [
+    "The sixth song on Velvet Chains."
+  ],
+  "artwork": {
+    "file": "track-06.jpg",
+    "alt": "A tiny figure walks a desert road across the mouth of a much larger face.",
+    "small": "track-06-small.jpg"
   },
-  "tracks": [{ "title": "No Man" }],
+  "tracks": [
+    {
+      "title": "No Man"
+    }
+  ],
   "links": []
 }

@@ -5,7 +5,7 @@ import { extname, resolve, sep } from 'node:path'
 
 const root = fileURLToPath(new URL('./dist', import.meta.url))
 const mime = {
-  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
+  '.vtt': 'text/vtt', '.mp4': 'video/mp4', '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
   '.webp': 'image/webp', '.avif': 'image/avif', '.png': 'image/png', '.xml': 'application/xml'
 }
@@ -13,7 +13,7 @@ const port = Number(process.env.PORT ?? 4173)
 const server = createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost')
-    const pathname = decodeURIComponent(url.pathname)
+    const pathname = decodeURIComponent(url.pathname).replace(/^\/velvet-planes\//, '/')
     const file = resolve(root, '.' + pathname, ...(pathname.endsWith('/') ? ['index.html'] : []))
     if (!file.startsWith(root + sep)) throw new Error('Invalid path')
     if (!extname(file)) {

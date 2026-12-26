@@ -1,0 +1,16 @@
+{
+  "slug": "cirque-cosmique",
+  "title": "Cirque Cosmique",
+  "type": "Album",
+  "date": null,
+  "description": [
+    "An album in progress exploring the sounds of the past. Learning to love a world that won’t stand still."
+  ],
+  "artwork": {
+    "file": "cirque-cosmique.jpg",
+    "alt": "The character wears clown makeup and holds a Cirque Cosmique placard against a dawn-red height chart.",
+    "small": "cirque-cosmique-small.jpg"
+  },
+  "tracks": [],
+  "links": []
+}

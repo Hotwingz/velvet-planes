@@ -1,0 +1,89 @@
+{
+  "slug": "velvet-chains",
+  "title": "Velvet Chains",
+  "type": "Album",
+  "date": null,
+  "description": [
+    "Eight songs about autonomy, identity and faith. Who gets to decide what you believe, and who you become?"
+  ],
+  "artwork": {
+    "file": "velvet-chains.jpg",
+    "alt": "The character holds a Velvet Chains placard against a blue height chart, a cigarette hanging from his mouth.",
+    "small": "velvet-chains-small.jpg"
+  },
+  "tracks": [
+    {
+      "title": "Bitter Pill",
+      "artwork": {
+        "file": "track-01.jpg",
+        "alt": "A man with a red price tag stands beside a rail of identical jackets.",
+        "small": "track-01-small.jpg"
+      },
+      "slug": "bitter-pill"
+    },
+    {
+      "title": "Set us Free",
+      "artwork": {
+        "file": "track-02.jpg",
+        "alt": "Two faces almost kiss in the outline of a red apple.",
+        "small": "track-02-small.jpg"
+      },
+      "slug": "set-us-free"
+    },
+    {
+      "title": "Holy Blue",
+      "artwork": {
+        "file": "track-03.jpg",
+        "alt": "A submerged reflection looks up at a man in profile.",
+        "small": "track-03-small.jpg"
+      },
+      "slug": "holy-blue"
+    },
+    {
+      "title": "Roll the Dice!",
+      "artwork": {
+        "file": "track-04-v2.jpg",
+        "alt": "A weary man folds himself into a coral box, one boot against the wall and a palm pressed to the ceiling.",
+        "small": "track-04-v2-small.jpg"
+      },
+      "slug": "roll-the-dice"
+    },
+    {
+      "title": "30 Coins",
+      "artwork": {
+        "file": "track-05.jpg",
+        "alt": "A red face watches the moonlit road in a rear-view mirror.",
+        "small": "track-05-small.jpg"
+      },
+      "slug": "30-coins"
+    },
+    {
+      "title": "No Man",
+      "artwork": {
+        "file": "track-06.jpg",
+        "alt": "A tiny figure walks a desert road across the mouth of a much larger face.",
+        "small": "track-06-small.jpg"
+      },
+      "slug": "no-man"
+    },
+    {
+      "title": "Dance!",
+      "artwork": {
+        "file": "track-07.jpg",
+        "alt": "A seated man faces his applauding shadow.",
+        "small": "track-07-small.jpg"
+      },
+      "slug": "dance"
+    },
+    {
+      "title": "Standing Still",
+      "artwork": {
+        "file": "track-08.jpg",
+        "alt": "A wooden face casts a blue silhouette.",
+        "small": "track-08-small.jpg"
+      },
+      "slug": "standing-still"
+    }
+  ],
+  "links": []
+}

@@ -1,12 +1,13 @@
 {
   "name": "Velvet Planes",
-  "description": "Velvet Planes is an independent Belgian lyricist and songwriter who uses AI as a musical instrument.",
+  "description": "Velvet Planes is a Belgian music project. Discover No Man, the illustrated songs of Velvet Chains and the album in progress, Cirque Cosmique.",
   "about": [
-    "Velvet Planes is an independent Belgian lyricist and songwriter. The work starts with words.",
-    "AI is part of the musical process, used as an instrument to explore how lyrics can take shape as songs."
+    "Velvet Planes is my music project, based in Belgium. Each song begins with an experience finding its form through poetry and its rhythm in music.",
+    "I tend to think in albums. A question will follow me from one song into the next. On Velvet Chains, I kept coming back to who gets to write the rules I live by.",
+    "I use AI to explore sounds of an imagined past, creating original source material that I resample into electronic music."
   ],
   "featured": "no-man",
-  "latest": "no-man",
-  "contactEmail": null,
-  "url": null
+  "contactEmail": "VelvetPlanes@gmail.com",
+  "profiles": [],
+  "url": "https://hotwingz.github.io/velvet-planes/"
 }

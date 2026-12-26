@@ -20,24 +20,44 @@ test('builds current content and a future album for a project Pages URL', async 
   build()
 
   const home = await read('index.html')
-  assert.match(home, /href="music\/no-man\/">Explore release/)
+  assert.match(home, /href="music\/no-man\/">Explore single/)
   assert.match(home, /https:\/\/example\.test\/records\//)
   const noMan = await read('music/no-man/index.html')
   assert.match(noMan, /<h1>No Man<\/h1>/)
-  assert.match(noMan, /Still from the No Man project/)
+  assert.match(noMan, /no-man.mp4/)
   assert.doesNotMatch(noMan, /<h2>Listen<\/h2>/)
-  assert.doesNotMatch(await read('contact/index.html'), /mailto:/)
+  const contact = await read('contact/index.html')
+  assert.doesNotMatch(contact, /mailto:/i)
+  assert.match(contact, /Copy email address VelvetPlanes@gmail\.com/)
+  assert.match(contact, /readonly .*value="VelvetPlanes@gmail\.com"/)
   assert.match(await read('404.html'), /href="\/records\/style.css"/)
+
+  const chains = await read('music/velvet-chains/index.html')
+  assert.equal(chains.match(/<li>/g).length, 8)
+  assert.doesNotMatch(await read('music/cirque-cosmique/index.html'), /Tracklist|datetime=/)
+  assert.match(home, /preload="none"/)
+  const { tracks } = JSON.parse(await readFile(join(project, 'content/releases/velvet-chains.json'), 'utf8'))
+  for (const [i, track] of tracks.entries()) {
+    const page = await read('music/' + track.slug + '/index.html')
+    const source = await readFile(join(project, 'content/lyrics', track.title + '.txt'), 'utf8')
+    const text = page.match(/<div class="lyrics">([\s\S]*?)<\/div>/)[1]
+      .replaceAll('&quot;', '"').replaceAll('&#39;', "'").replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&amp;', '&')
+    assert.equal(text, source)
+    for (const offset of [-1, 1]) {
+      const neighbor = tracks[(i + offset + tracks.length) % tracks.length]
+      assert.ok(page.includes('href="../' + neighbor.slug + '/"'))
+    }
+    assert.ok(chains.includes('href="../' + track.slug + '/"'))
+  }
 
   const siteFile = join(project, 'content/site.json')
   const site = JSON.parse(await readFile(siteFile, 'utf8'))
-  site.latest = 'sample-album'
   site.contactEmail = 'artist@example.test'
   await writeFile(siteFile, JSON.stringify(site))
   const albumFile = join(project, 'content/releases/sample-album.json')
   const album = {
     slug: 'sample-album', title: 'Sample & Album', type: 'Album', date: '2024-02-29',
-    description: ['Details <here>.'], artwork: { file: 'no-man-still.jpg', alt: 'Sample cover' },
+    description: ['Details <here>.'], artwork: { file: 'portrait.jpg', alt: 'Sample cover' },
     tracks: [{ title: 'First track', duration: '3:05' }, { title: 'Second track' }],
     links: [{ label: 'Test platform', url: 'https://example.test/album?a=1&b=2' }]
   }
@@ -49,11 +69,11 @@ test('builds current content and a future album for a project Pages URL', async 
   assert.match(albumPage, /datetime="2024-02-29"/)
   assert.match(albumPage, /First track.*3:05.*Second track/)
   assert.match(albumPage, /href="https:\/\/example\.test\/album\?a=1&amp;b=2"/)
-  assert.match(await read('contact/index.html'), /mailto:artist@example\.test/)
+  assert.match(await read('contact/index.html'), /Copy email address artist@example\.test/)
   assert.match(await read('index.html'), /Explore single/)
   assert.match(await read('sitemap.xml'), /\/records\/music\/sample-album\//)
 
-  for (const file of ['index.html', 'about/index.html', 'contact/index.html', 'music/index.html', 'music/no-man/index.html', 'music/sample-album/index.html']) {
+  for (const file of ['index.html', 'about/index.html', 'contact/index.html', 'music/index.html', 'music/no-man/index.html', 'music/cirque-cosmique/index.html', 'music/velvet-chains/index.html', 'music/sample-album/index.html']) {
     for (const [, target] of (await read(file)).matchAll(/(?:href|src)="(?!#|https:|mailto:)([^"]+)"/g)) {
       const local = new URL(target, 'https://example.test/' + file).pathname
       await stat(join(dist, local.endsWith('/') ? local + 'index.html' : local))
